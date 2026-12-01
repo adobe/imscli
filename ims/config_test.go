@@ -226,7 +226,6 @@ func TestValidateAuthorizeUserConfig(t *testing.T) {
 		URL:          "https://ims.example.com",
 		ClientID:     "c",
 		ClientSecret: "s",
-		Organization: "org",
 		Scopes:       []string{"openid"},
 		Port:         8888,
 	}
@@ -235,14 +234,14 @@ func TestValidateAuthorizeUserConfig(t *testing.T) {
 		config  Config
 		wantErr string
 	}{
-		{name: "valid", config: validConfig, wantErr: ""},
+		{name: "valid without organization", config: validConfig, wantErr: ""},
+		{name: "valid with organization", config: withField(validConfig, func(c *Config) { c.Organization = "org" }), wantErr: ""},
 		{name: "valid public client", config: withField(validConfig, func(c *Config) { c.ClientSecret = ""; c.PublicClient = true }), wantErr: ""},
 		{name: "missing URL", config: withField(validConfig, func(c *Config) { c.URL = "" }), wantErr: "missing IMS base URL"},
 		{name: "invalid URL", config: withField(validConfig, func(c *Config) { c.URL = "not-a-url" }), wantErr: "unable to parse URL"},
 		{name: "missing scopes", config: withField(validConfig, func(c *Config) { c.Scopes = nil }), wantErr: "missing scopes"},
 		{name: "empty scopes", config: withField(validConfig, func(c *Config) { c.Scopes = []string{""} }), wantErr: "missing scopes"},
 		{name: "missing clientID", config: withField(validConfig, func(c *Config) { c.ClientID = "" }), wantErr: "missing client id"},
-		{name: "missing organization", config: withField(validConfig, func(c *Config) { c.Organization = "" }), wantErr: "missing organization"},
 		{name: "missing secret non-public", config: withField(validConfig, func(c *Config) { c.ClientSecret = "" }), wantErr: "missing client secret"},
 		{name: "missing port", config: withField(validConfig, func(c *Config) { c.Port = 0 }), wantErr: "missing or invalid port"},
 	}
