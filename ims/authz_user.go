@@ -45,8 +45,6 @@ func (i Config) validateAuthorizeUserConfig() error {
 		return fmt.Errorf("missing scopes parameter")
 	case i.ClientID == "":
 		return fmt.Errorf("missing client id parameter")
-	case i.Organization == "":
-		return fmt.Errorf("missing organization parameter")
 	case i.Port <= 0:
 		return fmt.Errorf("missing or invalid port parameter")
 	case i.ClientSecret == "":
